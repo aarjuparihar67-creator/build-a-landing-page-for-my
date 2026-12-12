@@ -19,6 +19,153 @@ const progressFill = document.getElementById('progress-fill');
 const timecode = document.getElementById('timecode');
 const showcaseGrid = document.getElementById('showcase-grid');
 const refreshBtn = document.getElementById('refresh-btn');
+const langToggleBtn = document.getElementById('lang-toggle');
+
+const TRANSLATIONS = {
+  hi: {
+    pageTitle: 'Kinetix AI — टेक्स्ट से AI एनीमेशन वीडियो',
+    toggleLabel: 'English',
+    navStudio: 'स्टूडियो',
+    navShowcase: 'शोकैस',
+    navFeatures: 'फीचर्स',
+    navApi: 'REST API',
+    navCta: 'वीडियो बनाएं',
+    heroPill: '60 FPS प्रोसीजरल मोशन इंजन • REST API द्वारा संचालित',
+    heroTitle: 'टेक्स्ट प्रॉम्प्ट को बदलें शानदार <span class="gradient-text">AI एनीमेशन वीडियो</span> में।',
+    heroSubtitle:
+      'अपना दृश्य लिखें, मोशन स्टाइल चुनें और कुछ ही सेकंड में 60fps लूपिंग एनीमेशन तैयार करें — लाइव प्रीव्यू, REST API जॉब्स और वन-क्लिक WebM वीडियो एक्सपोर्ट के साथ।',
+    promptLabel: 'एनीमेशन प्रॉम्प्ट',
+    promptPlaceholder: 'जैसे: बारिश में चमकती साइबरपंक नियॉन सिटी और उड़ती रोशनी',
+    defaultPrompt: 'मध्यरात्रि के आकाश में चमकती हुई बायोल्यूमिनसेंट न्यूरल तरंगें',
+    chipNeon: 'नियॉन स्काईलाइन',
+    chipCosmic: 'कॉस्मिक भंवर',
+    chipLiquid: 'लिक्विड क्रिस्टल',
+    styleLabel: 'मोशन स्टाइल',
+    styleNeural: 'न्यूरल फ्लो (Neural Flow)',
+    styleNeon: 'नियॉन साइबर (Neon Cyber)',
+    styleLiquid: 'लिक्विड क्रिस्टल (Liquid Crystal)',
+    styleCosmic: 'कॉस्मिक पार्टिकल (Cosmic Particle)',
+    durationLabel: 'अवधि',
+    dur4: '4 सेकंड',
+    dur6: '6 सेकंड',
+    dur10: '10 सेकंड',
+    ratioLabel: 'आस्पेक्ट रेशियो',
+    ratio169: '16:9 वाइडस्क्रीन',
+    ratio11: '1:1 स्क्वायर',
+    ratio916: '9:16 वर्टिकल (रील्स)',
+    generateBtn: 'एनीमेशन वीडियो बनाएं',
+    exportBtn: 'WebM डाउनलोड करें',
+    recordingBtn: 'रिकॉर्ड हो रहा है...',
+    pauseBtn: 'रोकें',
+    playBtn: 'चलाएं',
+    restartBtn: 'रीस्टार्ट',
+    showcaseTitle: 'हालिया AI एनीमेशन',
+    showcaseDesc: 'Node.js REST API में सेव लाइव जॉब्स। प्रीव्यू या एक्सपोर्ट करने के लिए किसी भी कार्ड पर क्लिक करें।',
+    refreshBtn: 'लिस्ट रीफ्रेश करें',
+    featuresTitle: 'क्रिएटर्स और डेवलपर्स के लिए बनाया गया',
+    featuresDesc: 'AI मोशन ग्राफिक्स बनाने, देखने और ऑटोमेट करने के लिए सब कुछ एक ही जगह।',
+    feat1Title: 'प्रॉम्प्ट-आधारित मोशन',
+    feat1Desc: 'हर प्रॉम्प्ट से तय मोशन टर्बुलेंस, कलर पैलेट और पार्टिकल फिजिक्स बनती है, ताकि हर बार सटीक परिणाम मिले।',
+    feat2Title: 'तुरंत WebM वीडियो एक्सपोर्ट',
+    feat2Desc: 'बिना किसी भारी सर्वर प्रोसेसिंग के सीधे 60fps HTML5 कैनवास से डाउनलोड करने योग्य <code>.webm</code> वीडियो रिकॉर्ड करें।',
+    feat3Title: 'जीरो-डिपेंडेंसी Node API',
+    feat3Desc: 'नेटिव Node.js HTTP और ESM मॉड्यूल्स से निर्मित, एनीमेशन जॉब्स और हेल्थ चेक के साफ CRUD एंडपॉइंट्स के साथ।',
+    apiTitle: 'REST API से ऑटोमेट करें',
+    apiDesc: 'प्रोग्रामेटिक तरीके से AI एनीमेशन वीडियो जॉब्स बनाएं, देखें और मैनेज करें:',
+    footerText: 'Kinetix AI • Node.js REST API और एनीमेशन स्टूडियो',
+    footerLink: 'API मेटाडेटा JSON देखें',
+    statusGenerating: 'एनीमेशन वीडियो तैयार हो रहा है...',
+    statusReady: 'तैयार है — आपका एनीमेशन चल रहा है।',
+    statusExported: '.webm एनीमेशन वीडियो डाउनलोड हो गया।',
+    statusNoWebm: 'इस ब्राउज़र में WebM एक्सपोर्ट समर्थित नहीं है।',
+  },
+  en: {
+    pageTitle: 'Kinetix AI — Prompt to AI Animation Video',
+    toggleLabel: 'हिन्दी',
+    navStudio: 'Studio',
+    navShowcase: 'Showcase',
+    navFeatures: 'Features',
+    navApi: 'REST API',
+    navCta: 'Create Video',
+    heroPill: '60 FPS Procedural Motion Engine • REST API Powered',
+    heroTitle: 'Turn text prompts into fluid <span class="gradient-text">AI animation videos</span>.',
+    heroSubtitle:
+      'Describe a scene, pick a visual motion style, and render looping 60fps animations in seconds—complete with live preview, REST API jobs, and one-click WebM video export.',
+    promptLabel: 'Animation Prompt',
+    promptPlaceholder: 'e.g., Cyberpunk neon skyline pulsing over rain-slicked reflections',
+    defaultPrompt: 'Bioluminescent neural waves rippling across a midnight horizon',
+    chipNeon: 'Neon Skyline',
+    chipCosmic: 'Cosmic Vortex',
+    chipLiquid: 'Liquid Crystal',
+    styleLabel: 'Motion Style',
+    styleNeural: 'Neural Flow',
+    styleNeon: 'Neon Cyber',
+    styleLiquid: 'Liquid Crystal',
+    styleCosmic: 'Cosmic Particle',
+    durationLabel: 'Duration',
+    dur4: '4 seconds',
+    dur6: '6 seconds',
+    dur10: '10 seconds',
+    ratioLabel: 'Aspect Ratio',
+    ratio169: '16:9 Widescreen',
+    ratio11: '1:1 Square',
+    ratio916: '9:16 Vertical',
+    generateBtn: 'Generate Animation Video',
+    exportBtn: 'Export WebM',
+    recordingBtn: 'Recording...',
+    pauseBtn: 'Pause',
+    playBtn: 'Play',
+    restartBtn: 'Restart',
+    showcaseTitle: 'Recent AI Animations',
+    showcaseDesc: 'Live jobs stored in the Node.js REST API. Click any card to preview or export.',
+    refreshBtn: 'Refresh List',
+    featuresTitle: 'Built for Creators & Developers',
+    featuresDesc: 'Everything needed to prototype, preview, and automate AI motion graphics.',
+    feat1Title: 'Prompt-Driven Motion',
+    feat1Desc: 'Every prompt hashes into deterministic motion turbulence, palette harmonics, and particle physics so results are reproducible across sessions.',
+    feat2Title: 'Client-Side WebM Export',
+    feat2Desc: 'Record any generated animation directly from the 60fps HTML5 Canvas stream into a downloadable <code>.webm</code> video clip with zero server encoding overhead.',
+    feat3Title: 'Zero-Dependency Node API',
+    feat3Desc: 'Powered by native Node.js HTTP and ESM modules with clean CRUD endpoints for animation jobs, health checks, and item resources.',
+    apiTitle: 'Automate with the REST API',
+    apiDesc: 'Create, inspect, and manage AI animation video jobs programmatically:',
+    footerText: 'Kinetix AI • Node.js REST API & Animation Studio',
+    footerLink: 'Inspect API Metadata JSON',
+    statusGenerating: 'Generating animation job...',
+    statusReady: 'Ready — playing generated animation.',
+    statusExported: 'Exported .webm animation video.',
+    statusNoWebm: 'WebM export is not supported in this browser.',
+  },
+};
+
+let currentLang = 'hi';
+
+function t(key) {
+  return TRANSLATIONS[currentLang][key] ?? key;
+}
+
+function applyLanguage(lang) {
+  const prevDefault = TRANSLATIONS[currentLang].defaultPrompt;
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = t('pageTitle');
+  langToggleBtn.textContent = t('toggleLabel');
+
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    el.textContent = t(el.dataset.i18n);
+  }
+  for (const el of document.querySelectorAll('[data-i18n-html]')) {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  }
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  }
+
+  if (promptInput.value.trim() === prevDefault) {
+    promptInput.value = t('defaultPrompt');
+  }
+  playPauseBtn.textContent = playing ? t('pauseBtn') : t('playBtn');
+}
 
 const CANVAS_SIZES = {
   '16:9': { width: 768, height: 432 },
@@ -67,7 +214,7 @@ function setActiveAnimation(anim) {
 
   elapsed = 0;
   playing = true;
-  playPauseBtn.textContent = 'Pause';
+  playPauseBtn.textContent = t('pauseBtn');
   initParticles(anim);
   highlightActiveCard();
 }
@@ -266,7 +413,7 @@ async function loadAnimations(selectFirst = false) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   generateBtn.disabled = true;
-  formStatus.textContent = 'Generating animation job...';
+  formStatus.textContent = t('statusGenerating');
 
   try {
     const res = await fetch('/api/animations', {
@@ -286,7 +433,7 @@ form.addEventListener('submit', async (event) => {
 
     setActiveAnimation(payload);
     await loadAnimations(false);
-    formStatus.textContent = 'Ready — playing generated animation.';
+    formStatus.textContent = t('statusReady');
   } catch (err) {
     formStatus.textContent = err.message;
   } finally {
@@ -296,22 +443,28 @@ form.addEventListener('submit', async (event) => {
 
 for (const chip of document.querySelectorAll('.chip')) {
   chip.addEventListener('click', () => {
-    promptInput.value = chip.dataset.prompt ?? '';
+    const localized =
+      currentLang === 'hi' ? chip.dataset.promptHi : chip.dataset.promptEn;
+    promptInput.value = localized ?? chip.dataset.promptHi ?? '';
     if (chip.dataset.style) {
       styleSelect.value = chip.dataset.style;
     }
   });
 }
 
+langToggleBtn.addEventListener('click', () => {
+  applyLanguage(currentLang === 'hi' ? 'en' : 'hi');
+});
+
 playPauseBtn.addEventListener('click', () => {
   playing = !playing;
-  playPauseBtn.textContent = playing ? 'Pause' : 'Play';
+  playPauseBtn.textContent = playing ? t('pauseBtn') : t('playBtn');
 });
 
 restartBtn.addEventListener('click', () => {
   elapsed = 0;
   playing = true;
-  playPauseBtn.textContent = 'Pause';
+  playPauseBtn.textContent = t('pauseBtn');
 });
 
 refreshBtn.addEventListener('click', () => {
@@ -321,12 +474,12 @@ refreshBtn.addEventListener('click', () => {
 exportBtn.addEventListener('click', () => {
   if (!currentAnimation) return;
   if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-    formStatus.textContent = 'WebM export is not supported in this browser.';
+    formStatus.textContent = t('statusNoWebm');
     return;
   }
 
   exportBtn.disabled = true;
-  exportBtn.textContent = 'Recording...';
+  exportBtn.textContent = t('recordingBtn');
 
   const stream = canvas.captureStream(30);
   const chunks = [];
@@ -349,13 +502,13 @@ exportBtn.addEventListener('click', () => {
     link.click();
     URL.revokeObjectURL(url);
     exportBtn.disabled = false;
-    exportBtn.textContent = 'Export WebM';
-    formStatus.textContent = 'Exported .webm animation video.';
+    exportBtn.textContent = t('exportBtn');
+    formStatus.textContent = t('statusExported');
   };
 
   elapsed = 0;
   playing = true;
-  playPauseBtn.textContent = 'Pause';
+  playPauseBtn.textContent = t('pauseBtn');
   recorder.start();
 
   const recordMs = Math.min(currentAnimation.durationSeconds, 10) * 1000;

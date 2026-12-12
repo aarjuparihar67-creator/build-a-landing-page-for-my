@@ -138,6 +138,9 @@ describe('REST API', () => {
     assert.match(htmlRes.headers.get('content-type') ?? '', /text\/html/);
     const html = await htmlRes.text();
     assert.match(html, /Kinetix/);
+    assert.match(html, /lang="hi"/);
+    assert.match(html, /id="lang-toggle"/);
+    assert.match(html, /एनीमेशन वीडियो/);
 
     const landingRes = await fetch(`${baseUrl}/landing`);
     assert.equal(landingRes.status, 200);
@@ -173,7 +176,7 @@ describe('REST API', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        prompt: 'Glowing cosmic jellyfish drifting in zero gravity',
+        prompt: 'अंतरिक्ष में चमकती हुई कॉस्मिक तरंगें',
         style: 'cosmic-particle',
         durationSeconds: 8,
         aspectRatio: '1:1',

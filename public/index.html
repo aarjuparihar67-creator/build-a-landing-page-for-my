@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kinetix AI — Prompt to AI Animation Video</title>
+    <title>Kinetix AI — टेक्स्ट से AI एनीमेशन वीडियो</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -16,75 +16,104 @@
           <span>Kinetix<strong>AI</strong></span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#studio">Studio</a>
-          <a href="#showcase">Showcase</a>
-          <a href="#features">Features</a>
-          <a href="#api-docs">REST API</a>
+          <a href="#studio" data-i18n="navStudio">स्टूडियो</a>
+          <a href="#showcase" data-i18n="navShowcase">शोकैस</a>
+          <a href="#features" data-i18n="navFeatures">फीचर्स</a>
+          <a href="#api-docs" data-i18n="navApi">REST API</a>
         </nav>
-        <a href="#studio" class="btn btn-sm btn-primary">Create Video</a>
+        <div class="nav-actions">
+          <button type="button" id="lang-toggle" class="btn btn-sm btn-outline" aria-label="Switch language">
+            English
+          </button>
+          <a href="#studio" class="btn btn-sm btn-primary" data-i18n="navCta">वीडियो बनाएं</a>
+        </div>
       </div>
     </header>
 
     <main>
       <section class="hero container" id="studio">
         <div class="hero-copy">
-          <div class="pill">60 FPS Procedural Motion Engine &bull; REST API Powered</div>
-          <h1>Turn text prompts into fluid <span class="gradient-text">AI animation videos</span>.</h1>
-          <p class="subtitle">
-            Describe a scene, pick a visual motion style, and render looping 60fps animations
-            in seconds—complete with live preview, REST API jobs, and one-click WebM video export.
+          <div class="pill" data-i18n="heroPill">60 FPS प्रोसीजरल मोशन इंजन &bull; REST API द्वारा संचालित</div>
+          <h1 data-i18n-html="heroTitle">
+            टेक्स्ट प्रॉम्प्ट को बदलें शानदार <span class="gradient-text">AI एनीमेशन वीडियो</span> में।
+          </h1>
+          <p class="subtitle" data-i18n="heroSubtitle">
+            अपना दृश्य लिखें, मोशन स्टाइल चुनें और कुछ ही सेकंड में 60fps लूपिंग एनीमेशन तैयार करें —
+            लाइव प्रीव्यू, REST API जॉब्स और वन-क्लिक WebM वीडियो एक्सपोर्ट के साथ।
           </p>
 
           <form id="animation-form" class="studio-form">
-            <label for="prompt-input" class="field-label">Animation Prompt</label>
+            <label for="prompt-input" class="field-label" data-i18n="promptLabel">एनीमेशन प्रॉम्प्ट</label>
             <textarea
               id="prompt-input"
               name="prompt"
               rows="3"
               maxlength="500"
               required
-              placeholder="e.g., Cyberpunk neon skyline pulsing over rain-slicked reflections"
-            >Bioluminescent neural waves rippling across a midnight horizon</textarea>
+              data-i18n-placeholder="promptPlaceholder"
+              placeholder="जैसे: बारिश में चमकती साइबरपंक नियॉन सिटी और उड़ती रोशनी"
+            >मध्यरात्रि के आकाश में चमकती हुई बायोल्यूमिनसेंट न्यूरल तरंगें</textarea>
 
             <div class="prompt-chips" aria-label="Sample prompts">
-              <button type="button" class="chip" data-prompt="Cyberpunk neon grid pulsing under electric aurora rain" data-style="neon-cyber">Neon Skyline</button>
-              <button type="button" class="chip" data-prompt="Swirling golden cosmic particles orbiting a dark singularity" data-style="cosmic-particle">Cosmic Vortex</button>
-              <button type="button" class="chip" data-prompt="Iridescent liquid crystal ribbons flowing in slow motion" data-style="liquid-crystal">Liquid Crystal</button>
+              <button
+                type="button"
+                class="chip"
+                data-i18n="chipNeon"
+                data-prompt-hi="बारिश में चमकती साइबरपंक नियॉन ग्रिड और इलेक्ट्रिक ऑरोरा"
+                data-prompt-en="Cyberpunk neon grid pulsing under electric aurora rain"
+                data-style="neon-cyber"
+              >नियॉन स्काईलाइन</button>
+              <button
+                type="button"
+                class="chip"
+                data-i18n="chipCosmic"
+                data-prompt-hi="गहरे अंतरिक्ष में घूमते सुनहरे कॉस्मिक कण और नेबुला भंवर"
+                data-prompt-en="Swirling golden cosmic particles orbiting a dark singularity"
+                data-style="cosmic-particle"
+              >कॉस्मिक भंवर</button>
+              <button
+                type="button"
+                class="chip"
+                data-i18n="chipLiquid"
+                data-prompt-hi="धीमी गति में बहती हुई इंद्रधनुषी लिक्विड क्रिस्टल लहरें"
+                data-prompt-en="Iridescent liquid crystal ribbons flowing in slow motion"
+                data-style="liquid-crystal"
+              >लिक्विड क्रिस्टल</button>
             </div>
 
             <div class="controls-grid">
               <label class="field">
-                <span class="field-label">Motion Style</span>
+                <span class="field-label" data-i18n="styleLabel">मोशन स्टाइल</span>
                 <select id="style-select" name="style">
-                  <option value="neural-flow">Neural Flow</option>
-                  <option value="neon-cyber">Neon Cyber</option>
-                  <option value="liquid-crystal">Liquid Crystal</option>
-                  <option value="cosmic-particle">Cosmic Particle</option>
+                  <option value="neural-flow" data-i18n="styleNeural">न्यूरल फ्लो (Neural Flow)</option>
+                  <option value="neon-cyber" data-i18n="styleNeon">नियॉन साइबर (Neon Cyber)</option>
+                  <option value="liquid-crystal" data-i18n="styleLiquid">लिक्विड क्रिस्टल (Liquid Crystal)</option>
+                  <option value="cosmic-particle" data-i18n="styleCosmic">कॉस्मिक पार्टिकल (Cosmic Particle)</option>
                 </select>
               </label>
 
               <label class="field">
-                <span class="field-label">Duration</span>
+                <span class="field-label" data-i18n="durationLabel">अवधि</span>
                 <select id="duration-select" name="durationSeconds">
-                  <option value="4">4 seconds</option>
-                  <option value="6" selected>6 seconds</option>
-                  <option value="10">10 seconds</option>
+                  <option value="4" data-i18n="dur4">4 सेकंड</option>
+                  <option value="6" selected data-i18n="dur6">6 सेकंड</option>
+                  <option value="10" data-i18n="dur10">10 सेकंड</option>
                 </select>
               </label>
 
               <label class="field">
-                <span class="field-label">Aspect Ratio</span>
+                <span class="field-label" data-i18n="ratioLabel">आस्पेक्ट रेशियो</span>
                 <select id="ratio-select" name="aspectRatio">
-                  <option value="16:9" selected>16:9 Widescreen</option>
-                  <option value="1:1">1:1 Square</option>
-                  <option value="9:16">9:16 Vertical</option>
+                  <option value="16:9" selected data-i18n="ratio169">16:9 वाइडस्क्रीन</option>
+                  <option value="1:1" data-i18n="ratio11">1:1 स्क्वायर</option>
+                  <option value="9:16" data-i18n="ratio916">9:16 वर्टिकल (रील्स)</option>
                 </select>
               </label>
             </div>
 
             <div class="form-actions">
-              <button type="submit" id="generate-btn" class="btn btn-primary">
-                Generate Animation Video
+              <button type="submit" id="generate-btn" class="btn btn-primary" data-i18n="generateBtn">
+                एनीमेशन वीडियो बनाएं
               </button>
               <span id="form-status" class="status-text" role="status" aria-live="polite"></span>
             </div>
@@ -97,8 +126,8 @@
               <span class="badge" id="player-style-badge">Neural Flow</span>
               <span class="meta-pill" id="player-meta">16:9 &bull; 6s &bull; 60fps</span>
             </div>
-            <button type="button" id="export-btn" class="btn btn-sm btn-outline">
-              Export WebM
+            <button type="button" id="export-btn" class="btn btn-sm btn-outline" data-i18n="exportBtn">
+              WebM डाउनलोड करें
             </button>
           </div>
 
@@ -108,8 +137,8 @@
           </div>
 
           <div class="timeline-row">
-            <button type="button" id="play-pause-btn" class="btn btn-sm btn-secondary">Pause</button>
-            <button type="button" id="restart-btn" class="btn btn-sm btn-secondary">Restart</button>
+            <button type="button" id="play-pause-btn" class="btn btn-sm btn-secondary">रोकें</button>
+            <button type="button" id="restart-btn" class="btn btn-sm btn-secondary" data-i18n="restartBtn">रीस्टार्ट</button>
             <div class="progress-track" aria-label="Playback progress">
               <div class="progress-fill" id="progress-fill"></div>
             </div>
@@ -121,10 +150,10 @@
       <section class="section container" id="showcase">
         <div class="section-head">
           <div>
-            <h2>Recent AI Animations</h2>
-            <p>Live jobs stored in the Node.js REST API. Click any card to preview or export.</p>
+            <h2 data-i18n="showcaseTitle">हालिया AI एनीमेशन</h2>
+            <p data-i18n="showcaseDesc">Node.js REST API में सेव लाइव जॉब्स। प्रीव्यू या एक्सपोर्ट करने के लिए किसी भी कार्ड पर क्लिक करें।</p>
           </div>
-          <button type="button" id="refresh-btn" class="btn btn-sm btn-outline">Refresh List</button>
+          <button type="button" id="refresh-btn" class="btn btn-sm btn-outline" data-i18n="refreshBtn">लिस्ट रीफ्रेश करें</button>
         </div>
         <div id="showcase-grid" class="showcase-grid"></div>
       </section>
@@ -132,30 +161,27 @@
       <section class="section container" id="features">
         <div class="section-head">
           <div>
-            <h2>Built for Creators &amp; Developers</h2>
-            <p>Everything needed to prototype, preview, and automate AI motion graphics.</p>
+            <h2 data-i18n="featuresTitle">क्रिएटर्स और डेवलपर्स के लिए बनाया गया</h2>
+            <p data-i18n="featuresDesc">AI मोशन ग्राफिक्स बनाने, देखने और ऑटोमेट करने के लिए सब कुछ एक ही जगह।</p>
           </div>
         </div>
         <div class="features-grid">
           <article class="feature-card">
-            <h3>Prompt-Driven Motion</h3>
-            <p>
-              Every prompt hashes into deterministic motion turbulence, palette harmonics, and
-              particle physics so results are reproducible across sessions.
+            <h3 data-i18n="feat1Title">प्रॉम्प्ट-आधारित मोशन</h3>
+            <p data-i18n="feat1Desc">
+              हर प्रॉम्प्ट से तय मोशन टर्बुलेंस, कलर पैलेट और पार्टिकल फिजिक्स बनती है, ताकि हर बार सटीक परिणाम मिले।
             </p>
           </article>
           <article class="feature-card">
-            <h3>Client-Side WebM Export</h3>
-            <p>
-              Record any generated animation directly from the 60fps HTML5 Canvas stream into a
-              downloadable <code>.webm</code> video clip with zero server encoding overhead.
+            <h3 data-i18n="feat2Title">तुरंत WebM वीडियो एक्सपोर्ट</h3>
+            <p data-i18n="feat2Desc">
+              बिना किसी भारी सर्वर प्रोसेसिंग के सीधे 60fps HTML5 कैनवास से डाउनलोड करने योग्य <code>.webm</code> वीडियो रिकॉर्ड करें।
             </p>
           </article>
           <article class="feature-card">
-            <h3>Zero-Dependency Node API</h3>
-            <p>
-              Powered by native Node.js HTTP and ESM modules with clean CRUD endpoints for
-              animation jobs, health checks, and item resources.
+            <h3 data-i18n="feat3Title">जीरो-डिपेंडेंसी Node API</h3>
+            <p data-i18n="feat3Desc">
+              नेटिव Node.js HTTP और ESM मॉड्यूल्स से निर्मित, एनीमेशन जॉब्स और हेल्थ चेक के साफ CRUD एंडपॉइंट्स के साथ।
             </p>
           </article>
         </div>
@@ -164,13 +190,13 @@
       <section class="section container" id="api-docs">
         <div class="api-box">
           <div>
-            <h2>Automate with the REST API</h2>
-            <p>Create, inspect, and manage AI animation video jobs programmatically:</p>
+            <h2 data-i18n="apiTitle">REST API से ऑटोमेट करें</h2>
+            <p data-i18n="apiDesc">प्रोग्रामेटिक तरीके से AI एनीमेशन वीडियो जॉब्स बनाएं, देखें और मैनेज करें:</p>
           </div>
           <pre><code>curl -X POST http://localhost:3000/api/animations \
   -H "Content-Type: application/json" \
   -d '{
-    "prompt": "Neon cyber waves over dark ocean",
+    "prompt": "बारिश में चमकती नियॉन तरंगें",
     "style": "neon-cyber",
     "durationSeconds": 6,
     "aspectRatio": "16:9"
@@ -180,8 +206,8 @@
     </main>
 
     <footer class="site-footer container">
-      <span>Kinetix AI &bull; Node.js REST API &amp; Animation Studio</span>
-      <a href="/api" target="_blank" rel="noopener">Inspect API Metadata JSON</a>
+      <span data-i18n="footerText">Kinetix AI &bull; Node.js REST API और एनीमेशन स्टूडियो</span>
+      <a href="/api" target="_blank" rel="noopener" data-i18n="footerLink">API मेटाडेटा JSON देखें</a>
     </footer>
 
     <script type="module" src="/app.js"></script>
