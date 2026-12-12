@@ -1,7 +1,28 @@
 import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ItemStore } from './store.js';
+import {
+  AnimationStore,
+  ANIMATION_STYLES,
+  VALID_ASPECT_RATIOS,
+} from './animationStore.js';
 
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
+const PUBLIC_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  'public',
+);
+
+const CONTENT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8',
+};
 
 class HttpError extends Error {
   constructor(status, message, headers = {}) {
@@ -95,11 +116,106 @@ function allowOnly(res, allowedMethods) {
 }
 
 /**
- * Create a Node.js HTTP server configured with the REST API routes.
- * @param {{ store?: ItemStore }} [options]
+ * Validate AI animation video generation payload.
+ */
+function validateAnimationPayload(body) {
+  if (typeof body.prompt !== 'string' || body.prompt.trim() === '') {
+    throw new HttpError(400, '`prompt` must be a non-empty string');
+  }
+  const prompt = body.prompt.trim();
+  if (prompt.length > 500) {
+    throw new HttpError(400, '`prompt` must be 500 characters or fewer');
+  }
+
+  const result = { prompt };
+
+  if (body.style !== undefined) {
+    if (typeof body.style !== 'string' || !ANIMATION_STYLES[body.style]) {
+      throw new HttpError(
+        400,
+        `\`style\` must be one of: ${Object.keys(ANIMATION_STYLES).join(', ')}`,
+      );
+    }
+    result.style = body.style;
+  }
+
+  if (body.durationSeconds !== undefined) {
+    const duration = body.durationSeconds;
+    if (!Number.isInteger(duration) || duration < 2 || duration > 30) {
+      throw new HttpError(400, '`durationSeconds` must be an integer between 2 and 30');
+    }
+    result.durationSeconds = duration;
+  }
+
+  if (body.aspectRatio !== undefined) {
+    if (
+      typeof body.aspectRatio !== 'string' ||
+      !VALID_ASPECT_RATIOS.includes(body.aspectRatio)
+    ) {
+      throw new HttpError(
+        400,
+        `\`aspectRatio\` must be one of: ${VALID_ASPECT_RATIOS.join(', ')}`,
+      );
+    }
+    result.aspectRatio = body.aspectRatio;
+  }
+
+  return result;
+}
+
+/**
+ * Safely serve a static file from PUBLIC_DIR.
+ */
+async function sendStaticFile(res, relativePath) {
+  const resolved = path.resolve(PUBLIC_DIR, relativePath);
+  if (!resolved.startsWith(PUBLIC_DIR + path.sep) && resolved !== PUBLIC_DIR) {
+    throw new HttpError(403, 'Forbidden');
+  }
+
+  let data;
+  try {
+    data = await fs.readFile(resolved);
+  } catch {
+    throw new HttpError(404, 'Route not found');
+  }
+
+  const ext = path.extname(resolved).toLowerCase();
+  res.writeHead(200, {
+    'Content-Type': CONTENT_TYPES[ext] ?? 'application/octet-stream',
+  });
+  res.end(data);
+}
+
+function getApiMetadata() {
+  return {
+    name: 'rest-api',
+    status: 'running',
+    endpoints: {
+      landing: 'GET /landing',
+      health: 'GET /health',
+      listItems: 'GET /api/items',
+      getItem: 'GET /api/items/:id',
+      createItem: 'POST /api/items',
+      updateItem: 'PUT|PATCH /api/items/:id',
+      deleteItem: 'DELETE /api/items/:id',
+      listAnimations: 'GET /api/animations',
+      getAnimation: 'GET /api/animations/:id',
+      createAnimation: 'POST /api/animations',
+      deleteAnimation: 'DELETE /api/animations/:id',
+      animationStyles: 'GET /api/animations/styles',
+    },
+  };
+}
+
+/**
+ * Create a Node.js HTTP server configured with the REST API routes and landing page.
+ * @param {{ store?: ItemStore, animationStore?: AnimationStore }} [options]
  * @returns {http.Server}
  */
-export function createApp({ store = new ItemStore() } = {}) {
+export function createApp({
+  store = new ItemStore(),
+  animationStore = new AnimationStore(),
+} = {}) {
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
@@ -118,18 +234,30 @@ export function createApp({ store = new ItemStore() } = {}) {
 
       if (pathname === '/') {
         if (method !== 'GET') return allowOnly(res, ['GET']);
-        return sendJson(res, 200, {
-          name: 'rest-api',
-          status: 'running',
-          endpoints: {
-            health: 'GET /health',
-            listItems: 'GET /api/items',
-            getItem: 'GET /api/items/:id',
-            createItem: 'POST /api/items',
-            updateItem: 'PUT|PATCH /api/items/:id',
-            deleteItem: 'DELETE /api/items/:id',
-          },
-        });
+        const accept = req.headers.accept ?? '';
+        if (accept.includes('text/html')) {
+          return await sendStaticFile(res, 'index.html');
+        }
+        return sendJson(res, 200, getApiMetadata());
+      }
+
+      if (pathname === '/api') {
+        if (method !== 'GET') return allowOnly(res, ['GET']);
+        return sendJson(res, 200, getApiMetadata());
+      }
+
+      if (pathname === '/landing') {
+        if (method !== 'GET') return allowOnly(res, ['GET']);
+        return await sendStaticFile(res, 'index.html');
+      }
+
+      if (
+        pathname === '/styles.css' ||
+        pathname === '/app.js' ||
+        pathname === '/index.html'
+      ) {
+        if (method !== 'GET') return allowOnly(res, ['GET']);
+        return await sendStaticFile(res, pathname.slice(1));
       }
 
       if (pathname === '/health') {
@@ -187,6 +315,53 @@ export function createApp({ store = new ItemStore() } = {}) {
         }
 
         return allowOnly(res, ['GET', 'PUT', 'PATCH', 'DELETE']);
+      }
+
+      if (pathname === '/api/animations/styles') {
+        if (method !== 'GET') return allowOnly(res, ['GET']);
+        return sendJson(res, 200, {
+          styles: ANIMATION_STYLES,
+          aspectRatios: VALID_ASPECT_RATIOS,
+        });
+      }
+
+      if (pathname === '/api/animations') {
+        if (method === 'GET') {
+          const animations = animationStore.list();
+          return sendJson(res, 200, { animations, count: animations.length });
+        }
+        if (method === 'POST') {
+          const body = await readJsonBody(req);
+          const data = validateAnimationPayload(body);
+          const created = animationStore.create(data);
+          return sendJson(res, 201, created, {
+            Location: `/api/animations/${created.id}`,
+          });
+        }
+        return allowOnly(res, ['GET', 'POST']);
+      }
+
+      const animMatch = pathname.match(/^\/api\/animations\/([^/]+)$/);
+      if (animMatch) {
+        const id = decodeURIComponent(animMatch[1]);
+
+        if (method === 'GET') {
+          const animation = animationStore.get(id);
+          if (!animation) throw new HttpError(404, 'Animation not found');
+          return sendJson(res, 200, animation);
+        }
+
+        if (method === 'DELETE') {
+          const deleted = animationStore.delete(id);
+          if (!deleted) throw new HttpError(404, 'Animation not found');
+          res.writeHead(204, {
+            'Access-Control-Allow-Origin': '*',
+          });
+          res.end();
+          return;
+        }
+
+        return allowOnly(res, ['GET', 'DELETE']);
       }
 
       throw new HttpError(404, 'Route not found');

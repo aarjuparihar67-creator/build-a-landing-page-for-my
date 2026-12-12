@@ -129,4 +129,89 @@ describe('REST API', () => {
     assert.equal(methodNotAllowed.status, 405);
     assert.equal(methodNotAllowed.headers.get('allow'), 'GET, OPTIONS');
   });
+
+  it('serves the AI animation landing page and static assets', async () => {
+    const htmlRes = await fetch(`${baseUrl}/`, {
+      headers: { Accept: 'text/html' },
+    });
+    assert.equal(htmlRes.status, 200);
+    assert.match(htmlRes.headers.get('content-type') ?? '', /text\/html/);
+    const html = await htmlRes.text();
+    assert.match(html, /Kinetix/);
+
+    const landingRes = await fetch(`${baseUrl}/landing`);
+    assert.equal(landingRes.status, 200);
+    assert.match(landingRes.headers.get('content-type') ?? '', /text\/html/);
+
+    const cssRes = await fetch(`${baseUrl}/styles.css`);
+    assert.equal(cssRes.status, 200);
+    assert.match(cssRes.headers.get('content-type') ?? '', /text\/css/);
+
+    const jsRes = await fetch(`${baseUrl}/app.js`);
+    assert.equal(jsRes.status, 200);
+    assert.match(jsRes.headers.get('content-type') ?? '', /javascript/);
+
+    const apiMetaRes = await fetch(`${baseUrl}/api`);
+    assert.equal(apiMetaRes.status, 200);
+    const apiMeta = await apiMetaRes.json();
+    assert.ok(apiMeta.endpoints.createAnimation);
+  });
+
+  it('supports AI animation video endpoints on /api/animations', async () => {
+    const stylesRes = await fetch(`${baseUrl}/api/animations/styles`);
+    assert.equal(stylesRes.status, 200);
+    const stylesBody = await stylesRes.json();
+    assert.ok(stylesBody.styles['neon-cyber']);
+    assert.ok(stylesBody.aspectRatios.includes('16:9'));
+
+    const listInitial = await fetch(`${baseUrl}/api/animations`);
+    assert.equal(listInitial.status, 200);
+    const initialBody = await listInitial.json();
+    assert.equal(initialBody.count, 3);
+
+    const createRes = await fetch(`${baseUrl}/api/animations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt: 'Glowing cosmic jellyfish drifting in zero gravity',
+        style: 'cosmic-particle',
+        durationSeconds: 8,
+        aspectRatio: '1:1',
+      }),
+    });
+    assert.equal(createRes.status, 201);
+    const created = await createRes.json();
+    assert.ok(created.id);
+    assert.equal(created.style, 'cosmic-particle');
+    assert.equal(created.durationSeconds, 8);
+    assert.equal(created.aspectRatio, '1:1');
+    assert.equal(created.renderConfig.mode, 'orbit-vortex');
+    assert.equal(createRes.headers.get('location'), `/api/animations/${created.id}`);
+
+    const getRes = await fetch(`${baseUrl}/api/animations/${created.id}`);
+    assert.equal(getRes.status, 200);
+    assert.deepEqual(await getRes.json(), created);
+
+    const invalidStyle = await fetch(`${baseUrl}/api/animations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Test', style: 'unknown-style' }),
+    });
+    assert.equal(invalidStyle.status, 400);
+
+    const invalidDuration = await fetch(`${baseUrl}/api/animations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Test', durationSeconds: 99 }),
+    });
+    assert.equal(invalidDuration.status, 400);
+
+    const deleteRes = await fetch(`${baseUrl}/api/animations/${created.id}`, {
+      method: 'DELETE',
+    });
+    assert.equal(deleteRes.status, 204);
+
+    const missingAfterDelete = await fetch(`${baseUrl}/api/animations/${created.id}`);
+    assert.equal(missingAfterDelete.status, 404);
+  });
 });

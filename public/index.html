@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinetix AI — Prompt to AI Animation Video</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a href="/landing" class="brand">
+          <span class="brand-dot"></span>
+          <span>Kinetix<strong>AI</strong></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#studio">Studio</a>
+          <a href="#showcase">Showcase</a>
+          <a href="#features">Features</a>
+          <a href="#api-docs">REST API</a>
+        </nav>
+        <a href="#studio" class="btn btn-sm btn-primary">Create Video</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container" id="studio">
+        <div class="hero-copy">
+          <div class="pill">60 FPS Procedural Motion Engine &bull; REST API Powered</div>
+          <h1>Turn text prompts into fluid <span class="gradient-text">AI animation videos</span>.</h1>
+          <p class="subtitle">
+            Describe a scene, pick a visual motion style, and render looping 60fps animations
+            in seconds—complete with live preview, REST API jobs, and one-click WebM video export.
+          </p>
+
+          <form id="animation-form" class="studio-form">
+            <label for="prompt-input" class="field-label">Animation Prompt</label>
+            <textarea
+              id="prompt-input"
+              name="prompt"
+              rows="3"
+              maxlength="500"
+              required
+              placeholder="e.g., Cyberpunk neon skyline pulsing over rain-slicked reflections"
+            >Bioluminescent neural waves rippling across a midnight horizon</textarea>
+
+            <div class="prompt-chips" aria-label="Sample prompts">
+              <button type="button" class="chip" data-prompt="Cyberpunk neon grid pulsing under electric aurora rain" data-style="neon-cyber">Neon Skyline</button>
+              <button type="button" class="chip" data-prompt="Swirling golden cosmic particles orbiting a dark singularity" data-style="cosmic-particle">Cosmic Vortex</button>
+              <button type="button" class="chip" data-prompt="Iridescent liquid crystal ribbons flowing in slow motion" data-style="liquid-crystal">Liquid Crystal</button>
+            </div>
+
+            <div class="controls-grid">
+              <label class="field">
+                <span class="field-label">Motion Style</span>
+                <select id="style-select" name="style">
+                  <option value="neural-flow">Neural Flow</option>
+                  <option value="neon-cyber">Neon Cyber</option>
+                  <option value="liquid-crystal">Liquid Crystal</option>
+                  <option value="cosmic-particle">Cosmic Particle</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Duration</span>
+                <select id="duration-select" name="durationSeconds">
+                  <option value="4">4 seconds</option>
+                  <option value="6" selected>6 seconds</option>
+                  <option value="10">10 seconds</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Aspect Ratio</span>
+                <select id="ratio-select" name="aspectRatio">
+                  <option value="16:9" selected>16:9 Widescreen</option>
+                  <option value="1:1">1:1 Square</option>
+                  <option value="9:16">9:16 Vertical</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="generate-btn" class="btn btn-primary">
+                Generate Animation Video
+              </button>
+              <span id="form-status" class="status-text" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="player-card">
+          <div class="player-header">
+            <div>
+              <span class="badge" id="player-style-badge">Neural Flow</span>
+              <span class="meta-pill" id="player-meta">16:9 &bull; 6s &bull; 60fps</span>
+            </div>
+            <button type="button" id="export-btn" class="btn btn-sm btn-outline">
+              Export WebM
+            </button>
+          </div>
+
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas id="animation-canvas" width="768" height="432"></canvas>
+            <div class="canvas-overlay" id="player-prompt-caption"></div>
+          </div>
+
+          <div class="timeline-row">
+            <button type="button" id="play-pause-btn" class="btn btn-sm btn-secondary">Pause</button>
+            <button type="button" id="restart-btn" class="btn btn-sm btn-secondary">Restart</button>
+            <div class="progress-track" aria-label="Playback progress">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="timecode" id="timecode">0.0s / 6.0s</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="showcase">
+        <div class="section-head">
+          <div>
+            <h2>Recent AI Animations</h2>
+            <p>Live jobs stored in the Node.js REST API. Click any card to preview or export.</p>
+          </div>
+          <button type="button" id="refresh-btn" class="btn btn-sm btn-outline">Refresh List</button>
+        </div>
+        <div id="showcase-grid" class="showcase-grid"></div>
+      </section>
+
+      <section class="section container" id="features">
+        <div class="section-head">
+          <div>
+            <h2>Built for Creators &amp; Developers</h2>
+            <p>Everything needed to prototype, preview, and automate AI motion graphics.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>Prompt-Driven Motion</h3>
+            <p>
+              Every prompt hashes into deterministic motion turbulence, palette harmonics, and
+              particle physics so results are reproducible across sessions.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Client-Side WebM Export</h3>
+            <p>
+              Record any generated animation directly from the 60fps HTML5 Canvas stream into a
+              downloadable <code>.webm</code> video clip with zero server encoding overhead.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Zero-Dependency Node API</h3>
+            <p>
+              Powered by native Node.js HTTP and ESM modules with clean CRUD endpoints for
+              animation jobs, health checks, and item resources.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="api-docs">
+        <div class="api-box">
+          <div>
+            <h2>Automate with the REST API</h2>
+            <p>Create, inspect, and manage AI animation video jobs programmatically:</p>
+          </div>
+          <pre><code>curl -X POST http://localhost:3000/api/animations \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Neon cyber waves over dark ocean",
+    "style": "neon-cyber",
+    "durationSeconds": 6,
+    "aspectRatio": "16:9"
+  }'</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <span>Kinetix AI &bull; Node.js REST API &amp; Animation Studio</span>
+      <a href="/api" target="_blank" rel="noopener">Inspect API Metadata JSON</a>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

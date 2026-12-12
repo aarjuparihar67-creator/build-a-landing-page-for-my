@@ -1,6 +1,6 @@
 # build-a-landing-page-for-my
 
-Starter Node.js REST API (zero external dependencies, built with native Node.js modules).
+**Kinetix AI** — AI Animation Video landing page + zero-dependency Node.js REST API (built with native Node.js modules and HTML5 Canvas).
 
 ## Getting Started
 
@@ -17,6 +17,8 @@ npm run dev
 npm test
 ```
 
+Open `http://localhost:3000/` in a browser (or `http://localhost:3000/landing`) to use the AI Animation Video studio landing page, preview 60fps procedural animations, and export `.webm` videos.
+
 Environment variables:
 - `PORT` (default `3000`)
 - `HOST` (default `0.0.0.0`)
@@ -25,8 +27,15 @@ Environment variables:
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/` | API metadata and available endpoints |
+| `GET` | `/` | Serves landing page for `Accept: text/html`, or API metadata JSON otherwise |
+| `GET` | `/landing` | AI Animation Video landing page |
+| `GET` | `/api` | API metadata and available endpoints |
 | `GET` | `/health` | Health check (`status`, `uptime`, `timestamp`) |
+| `GET` | `/api/animations` | List AI animation video jobs |
+| `GET` | `/api/animations/styles` | List supported motion styles and aspect ratios |
+| `GET` | `/api/animations/:id` | Get a single animation job by ID |
+| `POST` | `/api/animations` | Create an animation job (`prompt` required; `style`, `durationSeconds`, `aspectRatio` optional) |
+| `DELETE` | `/api/animations/:id` | Delete an animation job |
 | `GET` | `/api/items` | List all items |
 | `GET` | `/api/items/:id` | Get a single item by ID |
 | `POST` | `/api/items` | Create an item (`name` required, `description` optional) |
@@ -40,11 +49,11 @@ Environment variables:
 # Health check
 curl http://localhost:3000/health
 
-# Create an item
-curl -X POST http://localhost:3000/api/items \
+# Create an AI animation video job
+curl -X POST http://localhost:3000/api/animations \
   -H "Content-Type: application/json" \
-  -d '{"name":"Sample Item","description":"Hello REST API"}'
+  -d '{"prompt":"Neon cyber waves over dark ocean","style":"neon-cyber","durationSeconds":6,"aspectRatio":"16:9"}'
 
-# List items
-curl http://localhost:3000/api/items
+# List animation jobs
+curl http://localhost:3000/api/animations
 ```
