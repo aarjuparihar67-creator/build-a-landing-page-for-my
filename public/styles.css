@@ -504,6 +504,105 @@ pre {
   text-decoration: none;
 }
 
+.shorts-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.2rem;
+  padding: 2.8rem 0 2.2rem;
+  align-items: start;
+}
+
+.shorts-player-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shorts-phone-frame {
+  width: min(360px, 100%);
+  padding: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.shorts-canvas-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #040510;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  aspect-ratio: 9 / 16;
+}
+
+#shorts-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.storyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.scene-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.scene-card:hover,
+.scene-card.active {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.scene-card-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--accent-3);
+  margin-bottom: 0.45rem;
+}
+
+.scene-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.text-input {
+  width: 100%;
+  background: var(--surface-strong);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.text-input:focus {
+  outline: 2px solid rgba(56, 189, 248, 0.45);
+  border-color: var(--accent);
+}
+
+@media (max-width: 920px) {
+  .shorts-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 920px) {
   .hero,
   .api-box,

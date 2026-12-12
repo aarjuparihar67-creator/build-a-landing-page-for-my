@@ -8,6 +8,7 @@ import {
   ANIMATION_STYLES,
   VALID_ASPECT_RATIOS,
 } from './animationStore.js';
+import { StoryShortStore, STORY_THEMES } from './storyShortStore.js';
 
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 const PUBLIC_DIR = path.resolve(
@@ -164,6 +165,62 @@ function validateAnimationPayload(body) {
 }
 
 /**
+ * Validate 3D Story Short creation payload.
+ */
+function validateStoryShortPayload(body) {
+  if (typeof body.storyPrompt !== 'string' || body.storyPrompt.trim() === '') {
+    throw new HttpError(400, '`storyPrompt` must be a non-empty string');
+  }
+  const storyPrompt = body.storyPrompt.trim();
+  if (storyPrompt.length > 800) {
+    throw new HttpError(400, '`storyPrompt` must be 800 characters or fewer');
+  }
+
+  const result = { storyPrompt };
+
+  if (body.title !== undefined) {
+    if (typeof body.title !== 'string') {
+      throw new HttpError(400, '`title` must be a string');
+    }
+    const title = body.title.trim();
+    if (title.length > 100) {
+      throw new HttpError(400, '`title` must be 100 characters or fewer');
+    }
+    result.title = title;
+  }
+
+  if (body.theme !== undefined) {
+    if (typeof body.theme !== 'string' || !STORY_THEMES[body.theme]) {
+      throw new HttpError(
+        400,
+        `\`theme\` must be one of: ${Object.keys(STORY_THEMES).join(', ')}`,
+      );
+    }
+    result.theme = body.theme;
+  }
+
+  if (body.language !== undefined) {
+    if (body.language !== 'hi' && body.language !== 'en') {
+      throw new HttpError(400, '`language` must be `hi` or `en`');
+    }
+    result.language = body.language;
+  }
+
+  if (body.sceneCount !== undefined) {
+    if (
+      !Number.isInteger(body.sceneCount) ||
+      body.sceneCount < 3 ||
+      body.sceneCount > 5
+    ) {
+      throw new HttpError(400, '`sceneCount` must be an integer between 3 and 5');
+    }
+    result.sceneCount = body.sceneCount;
+  }
+
+  return result;
+}
+
+/**
  * Safely serve a static file from PUBLIC_DIR.
  */
 async function sendStaticFile(res, relativePath) {
@@ -192,6 +249,7 @@ function getApiMetadata() {
     status: 'running',
     endpoints: {
       landing: 'GET /landing',
+      storyShorts: 'GET /3d-story-shorts',
       health: 'GET /health',
       listItems: 'GET /api/items',
       getItem: 'GET /api/items/:id',
@@ -203,18 +261,24 @@ function getApiMetadata() {
       createAnimation: 'POST /api/animations',
       deleteAnimation: 'DELETE /api/animations/:id',
       animationStyles: 'GET /api/animations/styles',
+      listStoryShorts: 'GET /api/story-shorts',
+      getStoryShort: 'GET /api/story-shorts/:id',
+      createStoryShort: 'POST /api/story-shorts',
+      deleteStoryShort: 'DELETE /api/story-shorts/:id',
+      storyShortThemes: 'GET /api/story-shorts/themes',
     },
   };
 }
 
 /**
  * Create a Node.js HTTP server configured with the REST API routes and landing page.
- * @param {{ store?: ItemStore, animationStore?: AnimationStore }} [options]
+ * @param {{ store?: ItemStore, animationStore?: AnimationStore, storyShortStore?: StoryShortStore }} [options]
  * @returns {http.Server}
  */
 export function createApp({
   store = new ItemStore(),
   animationStore = new AnimationStore(),
+  storyShortStore = new StoryShortStore(),
 } = {}) {
   const server = http.createServer(async (req, res) => {
     try {
@@ -251,10 +315,17 @@ export function createApp({
         return await sendStaticFile(res, 'index.html');
       }
 
+      if (pathname === '/3d-story-shorts') {
+        if (method !== 'GET') return allowOnly(res, ['GET']);
+        return await sendStaticFile(res, '3d-story-shorts.html');
+      }
+
       if (
         pathname === '/styles.css' ||
         pathname === '/app.js' ||
-        pathname === '/index.html'
+        pathname === '/index.html' ||
+        pathname === '/3d-story-shorts.js' ||
+        pathname === '/3d-story-shorts.html'
       ) {
         if (method !== 'GET') return allowOnly(res, ['GET']);
         return await sendStaticFile(res, pathname.slice(1));
@@ -354,6 +425,50 @@ export function createApp({
         if (method === 'DELETE') {
           const deleted = animationStore.delete(id);
           if (!deleted) throw new HttpError(404, 'Animation not found');
+          res.writeHead(204, {
+            'Access-Control-Allow-Origin': '*',
+          });
+          res.end();
+          return;
+        }
+
+        return allowOnly(res, ['GET', 'DELETE']);
+      }
+
+      if (pathname === '/api/story-shorts/themes') {
+        if (method !== 'GET') return allowOnly(res, ['GET']);
+        return sendJson(res, 200, { themes: STORY_THEMES });
+      }
+
+      if (pathname === '/api/story-shorts') {
+        if (method === 'GET') {
+          const shorts = storyShortStore.list();
+          return sendJson(res, 200, { shorts, count: shorts.length });
+        }
+        if (method === 'POST') {
+          const body = await readJsonBody(req);
+          const data = validateStoryShortPayload(body);
+          const created = storyShortStore.create(data);
+          return sendJson(res, 201, created, {
+            Location: `/api/story-shorts/${created.id}`,
+          });
+        }
+        return allowOnly(res, ['GET', 'POST']);
+      }
+
+      const shortMatch = pathname.match(/^\/api\/story-shorts\/([^/]+)$/);
+      if (shortMatch) {
+        const id = decodeURIComponent(shortMatch[1]);
+
+        if (method === 'GET') {
+          const short = storyShortStore.get(id);
+          if (!short) throw new HttpError(404, 'Story short not found');
+          return sendJson(res, 200, short);
+        }
+
+        if (method === 'DELETE') {
+          const deleted = storyShortStore.delete(id);
+          if (!deleted) throw new HttpError(404, 'Story short not found');
           res.writeHead(204, {
             'Access-Control-Allow-Origin': '*',
           });

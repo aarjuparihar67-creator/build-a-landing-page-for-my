@@ -29,8 +29,14 @@ Environment variables:
 | --- | --- | --- |
 | `GET` | `/` | Serves landing page for `Accept: text/html`, or API metadata JSON otherwise |
 | `GET` | `/landing` | AI Animation Video landing page |
+| `GET` | `/3d-story-shorts` | 3D Story Shorts vertical 9:16 studio page |
 | `GET` | `/api` | API metadata and available endpoints |
 | `GET` | `/health` | Health check (`status`, `uptime`, `timestamp`) |
+| `GET` | `/api/story-shorts` | List 3D Story Shorts projects |
+| `GET` | `/api/story-shorts/themes` | List supported 3D Story Shorts themes |
+| `GET` | `/api/story-shorts/:id` | Get a single 3D Story Short with scenes |
+| `POST` | `/api/story-shorts` | Create a multi-scene 3D Story Short (`storyPrompt` required) |
+| `DELETE` | `/api/story-shorts/:id` | Delete a 3D Story Short |
 | `GET` | `/api/animations` | List AI animation video jobs |
 | `GET` | `/api/animations/styles` | List supported motion styles and aspect ratios |
 | `GET` | `/api/animations/:id` | Get a single animation job by ID |

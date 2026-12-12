@@ -217,4 +217,65 @@ describe('REST API', () => {
     const missingAfterDelete = await fetch(`${baseUrl}/api/animations/${created.id}`);
     assert.equal(missingAfterDelete.status, 404);
   });
+
+  it('serves /3d-story-shorts page and /api/story-shorts endpoints', async () => {
+    const pageRes = await fetch(`${baseUrl}/3d-story-shorts`);
+    assert.equal(pageRes.status, 200);
+    assert.match(pageRes.headers.get('content-type') ?? '', /text\/html/);
+    const pageHtml = await pageRes.text();
+    assert.match(pageHtml, /shorts-canvas/);
+
+    const jsRes = await fetch(`${baseUrl}/3d-story-shorts.js`);
+    assert.equal(jsRes.status, 200);
+    assert.match(jsRes.headers.get('content-type') ?? '', /javascript/);
+
+    const themesRes = await fetch(`${baseUrl}/api/story-shorts/themes`);
+    assert.equal(themesRes.status, 200);
+    const themesBody = await themesRes.json();
+    assert.ok(themesBody.themes['sci-fi-3d']);
+
+    const listInitial = await fetch(`${baseUrl}/api/story-shorts`);
+    assert.equal(listInitial.status, 200);
+    const initialBody = await listInitial.json();
+    assert.equal(initialBody.count, 2);
+
+    const createRes = await fetch(`${baseUrl}/api/story-shorts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: 'अंतरिक्ष की उड़ान',
+        storyPrompt: 'एक यात्री तारों के पार जाता है। 3D पोर्टल खुलता है। नया ग्रह चमकता है।',
+        theme: 'mythic-temple',
+        language: 'hi',
+        sceneCount: 3,
+      }),
+    });
+    assert.equal(createRes.status, 201);
+    const created = await createRes.json();
+    assert.equal(created.aspectRatio, '9:16');
+    assert.equal(created.sceneCount, 3);
+    assert.equal(created.totalDuration, 9);
+    assert.equal(created.scenes.length, 3);
+    assert.equal(created.scenes[0].caption, 'एक यात्री तारों के पार जाता है');
+    assert.equal(createRes.headers.get('location'), `/api/story-shorts/${created.id}`);
+
+    const getRes = await fetch(`${baseUrl}/api/story-shorts/${created.id}`);
+    assert.equal(getRes.status, 200);
+    assert.deepEqual(await getRes.json(), created);
+
+    const invalidSceneCount = await fetch(`${baseUrl}/api/story-shorts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ storyPrompt: 'Test story', sceneCount: 10 }),
+    });
+    assert.equal(invalidSceneCount.status, 400);
+
+    const deleteRes = await fetch(`${baseUrl}/api/story-shorts/${created.id}`, {
+      method: 'DELETE',
+    });
+    assert.equal(deleteRes.status, 204);
+
+    const afterDelete = await fetch(`${baseUrl}/api/story-shorts/${created.id}`);
+    assert.equal(afterDelete.status, 404);
+  });
 });

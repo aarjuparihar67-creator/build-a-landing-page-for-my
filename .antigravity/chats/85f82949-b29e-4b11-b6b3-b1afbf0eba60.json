@@ -64,6 +64,30 @@
       "created_at": "2026-12-12T01:32:26.060Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "9a5579d2-21a2-49dc-b449-13bbb78d40aa",
+      "role": "agent",
+      "content": "AI एनीमेशन वीडियो लैंडिंग पेज और स्टूडियो को **हिन्दी (Hindi)** में अपडेट कर दिया गया है, साथ ही हेडर में **हिन्दी / English** भाषा बदलने का बटन भी जोड़ा गया है।\n\n### किए गए बदलाव\n- [public/index.html](https://github.com/aarjuparihar67-creator/build-a-landing-page-for-my/blob/main/public/index.html): डिफ़ॉल्ट भाषा `lang=\"hi\"` सेट की गई, हीरो सेक्शन, फॉर्म लेबल्स, सैंपल प्रॉम्प्ट चिप्स, प्लेयर बटन, शोकैस, फीचर्स और REST API सेक्शन को हिन्दी में किया गया, और `#lang-toggle` बटन जोड़ा गया।\n- [public/styles.css](https://github.com/aarjuparihar67-creator/build-a-landing-page-for-my/blob/main/public/styles.css): हेडर में भाषा टॉगल और CTA बटन के लिए `.nav-actions` स्टाइल जोड़ा गया।\n- [public/app.js](https://github.com/aarjuparihar67-creator/build-a-landing-page-for-my/blob/main/public/app.js): `TRANSLATIONS` (`hi` और `en`), `applyLanguage()`, और लाइव स्टेटस/प्लेबैक बटन के लिए हिन्दी व अंग्रेज़ी अनुवाद जोड़ा गया।\n- [test/api.test.js](https://github.com/aarjuparihar67-creator/build-a-landing-page-for-my/blob/main/test/api.test.js): हिन्दी HTML (`lang=\"hi\"`, `id=\"lang-toggle\"`, हिन्दी टेक्स्ट) और हिन्दी प्रॉम्प्ट के साथ `POST /api/animations` के टेस्ट जोड़े गए।\n\n### सत्यापन (Verification)\n- `node --check public/app.js`: बिना किसी त्रुटि के पास (`exit code 0`)।\n- `npm test` (`node --test`): 1 सूट के सभी 6/6 टेस्ट पास (`0` असफल, `0` स्किप)।\n\n### चलाने के लिए\n```bash\nnpm start\n```\nइसके बाद ब्राउज़र में `http://localhost:3000/` या `http://localhost:3000/landing` खोलें।",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "18527092-91d5-423c-a921-fa5219087aee",
+      "created_at": "2026-12-12T01:33:14.321Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "39a47f37-9d82-488d-9222-de3df57bd9af",
+      "role": "user",
+      "content": "/3d-story-shorts",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-12T01:37:24.224Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }

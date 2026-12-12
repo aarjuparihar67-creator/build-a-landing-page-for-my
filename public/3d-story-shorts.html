@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinetix AI — 3D स्टोरी शॉर्ट्स स्टूडियो</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a href="/landing" class="brand">
+          <span class="brand-dot"></span>
+          <span>Kinetix<strong>AI</strong></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/landing" data-i18n="navHome">होम स्टूडियो</a>
+          <a href="/3d-story-shorts" data-i18n="navShorts">3D स्टोरी शॉर्ट्स</a>
+          <a href="#storyboard" data-i18n="navStoryboard">स्टोरीबोर्ड</a>
+          <a href="#library" data-i18n="navLibrary">लाइब्रेरी</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" id="lang-toggle" class="btn btn-sm btn-outline">
+            English
+          </button>
+          <a href="/landing" class="btn btn-sm btn-secondary" data-i18n="backHome">मेन स्टूडियो</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="shorts-hero container">
+        <div class="hero-copy">
+          <div class="pill" data-i18n="pill">9:16 वर्टिकल 3D रील इंजन &bull; ऑटो स्टोरीबोर्ड</div>
+          <h1 data-i18n-html="title">
+            बनाएं सिनेमैटिक <span class="gradient-text">3D स्टोरी शॉर्ट्स</span> कुछ ही पलों में।
+          </h1>
+          <p class="subtitle" data-i18n="subtitle">
+            अपनी कहानी लिखें और हमारा 3D पर्सपेक्टिव इंजन उसे कई दृश्यों (Scenes), कैमरा मूवमेंट्स और
+            सबटाइटल्स के साथ 9:16 वर्टिकल शॉर्ट वीडियो में बदल देगा।
+          </p>
+
+          <form id="shorts-form" class="studio-form">
+            <label class="field">
+              <span class="field-label" data-i18n="titleLabel">कहानी का शीर्षक</span>
+              <input
+                id="short-title"
+                class="text-input"
+                type="text"
+                maxlength="100"
+                data-i18n-placeholder="titlePlaceholder"
+                placeholder="जैसे: अंतरिक्ष का रहस्यमय द्वार"
+                value="खोए हुए तारे का रहस्य"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label" data-i18n="storyLabel">कहानी का विवरण (हर वाक्य एक नया 3D दृश्य बनेगा)</span>
+              <textarea
+                id="story-prompt"
+                rows="4"
+                maxlength="800"
+                required
+                data-i18n-placeholder="storyPlaceholder"
+                placeholder="अपनी कहानी के 3-4 छोटे वाक्य लिखें..."
+              >एक अकेला अंतरिक्ष यात्री नीले ग्रह पर उतरता है। प्राचीन 3D क्रिस्टल चमकने लगते हैं। रोशनी का एक विशाल द्वार खुल जाता है। पूरा ब्रह्मांड नई ऊर्जा से भर जाता है।</textarea>
+            </label>
+
+            <div class="prompt-chips">
+              <button
+                type="button"
+                class="chip"
+                data-i18n="chipSciFi"
+                data-title-hi="अंतरिक्ष यात्री की खोज"
+                data-title-en="Voyager Beyond Saturn"
+                data-prompt-hi="यात्री अनजान ग्रह की ओर बढ़ता है। तैरते हुए 3D मोनोलिथ रास्ता दिखाते हैं। नीली ऊर्जा आकाश में गूँजती है। एक नया संसार सामने खुल जाता है।"
+                data-prompt-en="A lone explorer approaches a hidden ringed world. Floating 3D monoliths awaken in orbit. Electric blue energy ripples across the void. A luminous portal opens into tomorrow."
+                data-theme="sci-fi-3d"
+              >स्पेस 3D स्टोरी</button>
+              <button
+                type="button"
+                class="chip"
+                data-i18n="chipTemple"
+                data-title-hi="स्वर्ण मंदिर का रहस्य"
+                data-title-en="The Golden Temple"
+                data-prompt-hi="घने बादलों के ऊपर एक प्राचीन स्वर्ण मंदिर दिखता है। सुनहरे 3D पिरामिड हवा में घूमते हैं। दिव्य प्रकाश से शिखर चमक उठता है। सदियों पुराना रहस्य जीवित हो जाता है।"
+                data-prompt-en="Above the clouds stands an ancient golden sanctuary. Glowing 3D pyramids rotate in slow harmony. Radiant light crowns the temple spire. A timeless legend awakens."
+                data-theme="mythic-temple"
+              >प्राचीन मंदिर 3D</button>
+              <button
+                type="button"
+                class="chip"
+                data-i18n="chipForest"
+                data-title-hi="जादुई जंगल की रात"
+                data-title-en="Luminous Forest"
+                data-prompt-hi="चाँदनी रात में जादुई जंगल चमक रहा है। हरे और नीले 3D क्रिस्टल पेड़ों के बीच तैरते हैं। हवा में जुगनू जैसा प्रकाश नाचता है। प्रकृति का संगीत गूँज उठता है।"
+                data-prompt-en="Moonlight spills across an enchanted forest. Emerald 3D crystals float between ancient trees. Bioluminescent sparks drift on the night breeze. The forest sings with living light."
+                data-theme="enchanted-forest"
+              >जादुई जंगल 3D</button>
+            </div>
+
+            <div class="controls-grid">
+              <label class="field">
+                <span class="field-label" data-i18n="themeLabel">3D थीम</span>
+                <select id="theme-select">
+                  <option value="sci-fi-3d" data-i18n="themeSciFi">साइ-फाई 3D ब्रह्मांड</option>
+                  <option value="cyber-city" data-i18n="themeCyber">साइबरपंक 3D शहर</option>
+                  <option value="enchanted-forest" data-i18n="themeForest">जादुई 3D जंगल</option>
+                  <option value="mythic-temple" data-i18n="themeTemple">प्राचीन स्वर्ण मंदिर 3D</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label" data-i18n="scenesLabel">दृश्यों की संख्या</span>
+                <select id="scene-count-select">
+                  <option value="3" data-i18n="scenes3">3 दृश्य (9s)</option>
+                  <option value="4" selected data-i18n="scenes4">4 दृश्य (12s)</option>
+                  <option value="5" data-i18n="scenes5">5 दृश्य (15s)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label" data-i18n="subtitleLangLabel">सबटाइटल भाषा</span>
+                <select id="story-lang-select">
+                  <option value="hi">हिन्दी</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="create-short-btn" class="btn btn-primary" data-i18n="generateBtn">
+                3D स्टोरी शॉर्ट बनाएं
+              </button>
+              <span id="shorts-status" class="status-text" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="shorts-player-wrap">
+          <div class="shorts-phone-frame">
+            <div class="player-header">
+              <div>
+                <span class="badge" id="short-theme-badge">Sci-Fi 3D</span>
+                <span class="meta-pill" id="short-meta">9:16 &bull; 12s</span>
+              </div>
+              <button type="button" id="export-short-btn" class="btn btn-sm btn-outline" data-i18n="exportBtn">
+                WebM डाउनलोड
+              </button>
+            </div>
+
+            <div class="shorts-canvas-box">
+              <canvas id="shorts-canvas" width="360" height="640"></canvas>
+            </div>
+
+            <div class="timeline-row">
+              <button type="button" id="play-pause-btn" class="btn btn-sm btn-secondary">रोकें</button>
+              <button type="button" id="restart-btn" class="btn btn-sm btn-secondary" data-i18n="restartBtn">रीस्टार्ट</button>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <span class="timecode" id="timecode">0.0s / 12.0s</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="storyboard">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="storyboardTitle">सीन-बाय-सीन 3D स्टोरीबोर्ड</h2>
+            <p data-i18n="storyboardDesc">किसी भी सीन पर क्लिक करके सीधे उस दृश्य पर जाएं।</p>
+          </div>
+        </div>
+        <div id="storyboard-grid" class="storyboard-grid"></div>
+      </section>
+
+      <section class="section container" id="library">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="libraryTitle">सेव किए गए 3D स्टोरी शॉर्ट्स</h2>
+            <p data-i18n="libraryDesc">Node.js REST API (`/api/story-shorts`) से लोड की गई कहानियाँ।</p>
+          </div>
+          <button type="button" id="refresh-shorts-btn" class="btn btn-sm btn-outline" data-i18n="refreshBtn">
+            रिफ्रेश करें
+          </button>
+        </div>
+        <div id="shorts-library-grid" class="showcase-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <span data-i18n="footerText">Kinetix AI &bull; 3D स्टोरी शॉर्ट्स स्टूडियो</span>
+      <a href="/api/story-shorts" target="_blank" rel="noopener" data-i18n="footerLink">Story Shorts JSON API देखें</a>
+    </footer>
+
+    <script type="module" src="/3d-story-shorts.js"></script>
+  </body>
+</html>
